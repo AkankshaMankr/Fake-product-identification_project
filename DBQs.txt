@@ -1,0 +1,380 @@
+ create database employees_db;
+ use employees_db; 
+create table employees
+( 
+loginid varchar(100) primary key,
+pswd varchar(100) not null,
+empnm varchar(100),
+dob varchar(50),
+gender varchar(10),
+address varchar(1000),
+city varchar(100),
+state varchar(100)
+);
+
+select * from employees
+
+create database fake_prod_detection_DB;
+use fake_prod_detection_DB;
+
+CREATE TABLE `users` (
+  `userid` varchar(200) NOT NULL,
+  `username` varchar(200) DEFAULT NULL,
+  `pass` varchar(200) DEFAULT NULL,
+  `loginsts` varchar(200) DEFAULT NULL,
+  `utype` varchar(200) DEFAULT NULL,
+  `email` varchar(200) DEFAULT NULL,
+  PRIMARY KEY (`userid`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+CREATE TABLE `userdetails` (
+  `id` int NOT NULL,
+  `userName` varchar(200) DEFAULT NULL,
+  `userid` varchar(200) DEFAULT NULL,
+  `mobile` varchar(200) DEFAULT NULL,
+  `email` varchar(200) DEFAULT NULL,
+  `state` varchar(200) DEFAULT NULL,
+  `city` varchar(200) DEFAULT NULL,
+  `gender` varchar(200) DEFAULT NULL,
+  `dob` varchar(200) DEFAULT NULL,
+  `addr` varchar(200) DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+CREATE TABLE `statemaster` (
+  `state` varchar(200) NOT NULL,
+  PRIMARY KEY (`state`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+CREATE TABLE `purchasedproducts` (
+  `pid` bigint NOT NULL,
+  `userid` varchar(200) DEFAULT NULL,
+  `prodId` int DEFAULT NULL,
+  `prodName` varchar(200) DEFAULT NULL,
+  `transId` longblob,
+  PRIMARY KEY (`pid`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+CREATE TABLE `products` (
+  `prodId` int NOT NULL,
+  `title` varchar(200) DEFAULT NULL,
+  `prodDesc` varchar(900) DEFAULT NULL,
+  `coverPhoto` varchar(200) DEFAULT NULL,
+  `price` float DEFAULT NULL,
+  `unit` varchar(200) DEFAULT NULL,
+  `userid` varchar(200) DEFAULT NULL,
+  `dt` varchar(200) DEFAULT NULL,
+  `tm` varchar(200) DEFAULT NULL,
+  `availQuantity` float DEFAULT NULL,
+  `prodType` varchar(200) DEFAULT NULL,
+  `usertype` varchar(200) DEFAULT NULL,
+  `username` varchar(200) DEFAULT NULL,
+  `transId` longblob,
+  qrcode varchar(200),
+  PRIMARY KEY (`prodId`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+CREATE TABLE `prodprices` (
+  `priceId` bigint NOT NULL AUTO_INCREMENT,
+  `prodId` int DEFAULT NULL,
+  `unit` varchar(200) DEFAULT NULL,
+  `price` double DEFAULT NULL,
+  PRIMARY KEY (`priceId`)
+) ENGINE=InnoDB AUTO_INCREMENT=73 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+CREATE TABLE `orders` (
+  `orderno` int NOT NULL,
+  `netbill` float DEFAULT NULL,
+  `userid` varchar(200) DEFAULT NULL,
+  `products` varchar(9000) DEFAULT NULL,
+  `paymentmode` varchar(200) DEFAULT NULL,
+  `orderstatus` varchar(100) DEFAULT NULL,
+  `date` varchar(200) DEFAULT NULL,
+  `paymentsts` varchar(100) DEFAULT NULL,
+  `sellerUserid` varchar(200) DEFAULT NULL,
+  `sellerUserName` varchar(200) DEFAULT NULL,
+  `sellerType` varchar(200) DEFAULT NULL,
+  PRIMARY KEY (`orderno`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+CREATE TABLE `orderedprods` (
+  `opid` bigint NOT NULL AUTO_INCREMENT,
+  `orderno` int DEFAULT NULL,
+  `company` varchar(200) DEFAULT NULL,
+  `productname` varchar(200) DEFAULT NULL,
+  `productid` int DEFAULT NULL,
+  `quantity` int DEFAULT NULL,
+  `price` float DEFAULT NULL,
+  `total` float DEFAULT NULL,
+  `date` varchar(200) DEFAULT NULL,
+  `userid` varchar(200) DEFAULT NULL,
+  PRIMARY KEY (`opid`)
+) ENGINE=InnoDB AUTO_INCREMENT=77 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+CREATE TABLE `cities` (
+  `city` text,
+  `state` text
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+CREATE TABLE `cart` (
+  `cartId` int NOT NULL,
+  `userid` varchar(200) DEFAULT NULL,
+  `prodTitle` varchar(200) DEFAULT NULL,
+  `prodId` int DEFAULT NULL,
+  `quantity` int DEFAULT NULL,
+  `price` double DEFAULT NULL,
+  `totalprice` double DEFAULT NULL,
+  `dt` varchar(200) DEFAULT NULL,
+  `category` varchar(200) DEFAULT NULL,
+  `subcategory` varchar(200) DEFAULT NULL,
+  `sellerUserid` varchar(200) DEFAULT NULL,
+  `sellerUserName` varchar(200) DEFAULT NULL,
+  `sellerType` varchar(200) DEFAULT NULL,
+  PRIMARY KEY (`cartId`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+
+
+
+
+DELIMITER $$
+CREATE DEFINER=`root`@`localhost` PROCEDURE `userlogin`(in userid1 varchar(200),in pass1 varchar(200))
+begin
+select * from users where userid=userid1 and pass=pass1 and loginsts='active';
+end$$
+DELIMITER ;
+
+DELIMITER $$
+CREATE DEFINER=`root`@`localhost` PROCEDURE `useridAuth`(in userid1 varchar(200))
+BEGIN
+select * from users where userid=userid1;
+END$$
+DELIMITER ;
+
+DELIMITER $$
+CREATE DEFINER=`root`@`localhost` PROCEDURE `updateProducts`(in prodId1 integer,in quan double)
+BEGIN
+update products set availQuantity=quan where prodId=prodId1;
+END$$
+DELIMITER ;
+
+DELIMITER $$
+CREATE DEFINER=`root`@`localhost` PROCEDURE `updateProductPrice`(in prodId1 integer,in price1 double)
+BEGIN
+update products set price=price1 where prodId=prodId1;
+END$$
+DELIMITER ;
+
+DELIMITER $$
+CREATE DEFINER=`root`@`localhost` PROCEDURE `updatePassword`(in userid1 varchar(200),in pass1 varchar(200))
+BEGIN
+update users set pass=pass1 where userid=userid1;
+END$$
+DELIMITER ;
+
+DELIMITER $$
+CREATE DEFINER=`root`@`localhost` PROCEDURE `updateCartItem`(in cartId1 integer,in quantity1 integer )
+begin
+update cart set quantity=quantity1,totalprice=(price*quantity1) where cartId=cartId1;
+end$$
+DELIMITER ;
+
+DELIMITER $$
+CREATE DEFINER=`root`@`localhost` PROCEDURE `removeItemFromCart`(in cartId1 integer)
+begin
+delete from cart where cartId=cartId1;
+end$$
+DELIMITER ;
+
+DELIMITER $$
+CREATE DEFINER=`root`@`localhost` PROCEDURE `insertUser`(in userid1 varchar(200),in pass1 varchar(200), in userName1 varchar(200), in mob varchar(30), in emailId varchar(200)
+,city1 varchar(200),state1 varchar(200),in gender1 varchar(200),in addr1 varchar(200),in dob1 varchar(200),in utype1 varchar(200))
+begin
+declare mxid integer;
+set mxid=(select ifnull(max(id),1000) from userdetails);
+set mxid=mxid+1;
+insert into userdetails values(mxid,userName1,userid1,mob,emailId,state1,city1,gender1,dob1,addr1);
+insert into users values(userid1,userName1,pass1,'active',utype1,emailId); 
+end$$
+DELIMITER ;
+
+DELIMITER $$
+CREATE DEFINER=`root`@`localhost` PROCEDURE `insertPurchasedProd`(in userid1 varchar(200),in transid1 varchar(200), in prodid1 integer, in prodname1 varchar(200) )
+begin
+declare mxid integer;
+set mxid=(select ifnull(max(pid),1000) from purchasedProducts);
+set mxid=mxid+1;
+insert into purchasedProducts values(mxid,userid1,prodid1,prodname1,transid1);
+ 
+end$$
+DELIMITER ;
+
+DELIMITER $$
+CREATE DEFINER=`root`@`localhost` PROCEDURE `insertProducts`(in userid1 varchar(200),in title1 varchar(200), in desc1 varchar(900), in coverphoto1 varchar(200), in price1 float,unit1 varchar(200),dt1 varchar(200),tm1 varchar(200),in quan float,
+prodTyp1 varchar(200),in utype1 varchar(200),in usernm1 varchar(200),in transId1 longblob)
+begin
+declare mxid integer;
+set mxid=(select ifnull(max(prodId),1000) from products);
+set mxid=mxid+1;
+insert into products values(mxid,title1,desc1,coverphoto1,price1,unit1,userid1,dt1,tm1,quan,prodTyp1,utype1,usernm1,transId1);
+ 
+end$$
+DELIMITER ;
+
+DELIMITER $$
+CREATE DEFINER=`root`@`localhost` PROCEDURE `insertOrders`(in userid1 varchar(200),in dt1 varchar(200),selleruid varchar(200),sellerunm varchar(200),sellertyp varchar(200) )
+begin
+declare mxid integer;
+declare products1 varchar(9000); 
+declare netbill1 double;
+set mxid=(select ifnull(max(orderno),1000) from orders);
+set mxid=mxid+1; 
+set netbill1=(select sum(totalprice) as bill from cart where userid=userid1);
+set products1=(select GROUP_CONCAT(prodTitle) from cart where userid=userid1);
+insert into orders values(mxid,netbill1,userid1,products1,'cashondelivery','pending',dt1,'pending',selleruid,sellerunm,sellertyp); 
+INSERT INTO orderedprods (orderno,company,productname,productid,quantity,price,total,date,userid) select mxid as orderno,'NA',prodTitle,prodId,quantity,price,totalprice,dt,userid from cart c where userid=userid1 and sellerUserid=selleruid;
+delete from cart where userid=userid1;
+select mxid as orderno;
+end$$
+DELIMITER ;
+
+DELIMITER $$
+CREATE DEFINER=`root`@`localhost` PROCEDURE `insertCart`(in userid1 varchar(200),in title varchar(200), in prodId1 integer, in quan integer, 
+in price1 double,totalprice1 double,dt1 varchar(200),cate varchar(300),subcate varchar(200),selleruid varchar(200),sellerunm varchar(200),sellertyp varchar(200))
+begin
+declare mxid integer;
+set mxid=(select ifnull(max(cartId),1000) from cart);
+set mxid=mxid+1;
+insert into cart values(mxid,userid1,title,prodId1,quan,price1,totalprice1,dt1,cate,subcate,selleruid,sellerunm,sellertyp); 
+end$$
+DELIMITER ;
+
+DELIMITER $$
+CREATE DEFINER=`root`@`localhost` PROCEDURE `getusers`(in utype1 varchar(200))
+BEGIN
+select u.*,us.utype from userdetails u inner join users us on u.userid=us.userid where us.utype=utype1;
+END$$
+DELIMITER ;
+
+DELIMITER $$
+CREATE DEFINER=`root`@`localhost` PROCEDURE `getTotalItemsInCart`(in userid1 varchar(200))
+begin
+select count(*) as items from cart where userid=userid1;
+end$$
+DELIMITER ;
+
+DELIMITER $$
+CREATE DEFINER=`root`@`localhost` PROCEDURE `getProducts1`(in userid1 varchar(200),in cate varchar(200))
+BEGIN
+select * from products where category=cate and userid=userid1;
+END$$
+DELIMITER ;
+
+DELIMITER $$
+CREATE DEFINER=`root`@`localhost` PROCEDURE `getstates`()
+begin
+select distinct(state) from statemaster;
+end$$
+DELIMITER ;
+
+DELIMITER $$
+CREATE DEFINER=`root`@`localhost` PROCEDURE `getProducts`(in userid1 varchar(200))
+BEGIN
+select * from products where userid=userid1;
+END$$
+DELIMITER ;
+
+DELIMITER $$
+CREATE DEFINER=`root`@`localhost` PROCEDURE `getProcessedOrders`(in uid1 varchar(200))
+BEGIN
+ select o.*,u.userName,u.addr,u.city,u.state,u.mobile,u.email from orders o inner join userdetails u on o.userid=u.userid where o.orderstatus='processed' and o.sellerUserid=uid1 order by orderno desc;
+ END$$
+DELIMITER ;
+
+DELIMITER $$
+CREATE DEFINER=`root`@`localhost` PROCEDURE `getPendingOrders`(in uid1 varchar(200))
+BEGIN
+ select o.*,u.userName,u.addr,u.city,u.state,u.mobile,u.email from orders o inner join userdetails u on o.userid=u.userid where o.orderstatus='pending' and o.sellerUserid=uid1 order by orderno desc;
+ END$$
+DELIMITER ;
+
+DELIMITER $$
+CREATE DEFINER=`root`@`localhost` PROCEDURE `getPaidOrders`(in uid1 varchar(200))
+BEGIN
+ select o.*,u.userName,u.addr,u.city,u.state,u.mobile,u.email from orders o inner join userdetails u on o.userid=u.userid where o.orderstatus='paid' and o.sellerUserid=uid1 order by orderno desc;
+ END$$
+DELIMITER ;
+
+DELIMITER $$
+CREATE DEFINER=`root`@`localhost` PROCEDURE `getOrderDetails`(in orderno1 integer)
+BEGIN
+ select * from orderedprods where orderno=orderno1;
+ END$$
+DELIMITER ;
+
+DELIMITER $$
+CREATE DEFINER=`root`@`localhost` PROCEDURE `getMyOrders`(in userid1 varchar(200))
+BEGIN
+ select * from orders where userid=userid1 order by orderno desc;
+ END$$
+DELIMITER ;
+
+DELIMITER $$
+CREATE DEFINER=`root`@`localhost` PROCEDURE `getMaxIdProd`()
+BEGIN
+select ifnull(max(prodId),1000) as mxid from products;
+END$$
+DELIMITER ;
+
+DELIMITER $$
+CREATE DEFINER=`root`@`localhost` PROCEDURE `getcities`(in state1 varchar(200))
+begin
+select * from cities where state=state1;
+end$$
+DELIMITER ;
+
+DELIMITER $$
+CREATE DEFINER=`root`@`localhost` PROCEDURE `getCartDetails`(in userid1 varchar(200))
+begin
+select * from cart where userid=userid1;
+end$$
+DELIMITER ;
+
+DELIMITER $$
+CREATE DEFINER=`root`@`localhost` PROCEDURE `deleteProducts`(in prodId1 integer)
+BEGIN
+delete from products where prodId=prodId1;
+END$$
+DELIMITER ;
+
+DELIMITER $$
+CREATE DEFINER=`root`@`localhost` PROCEDURE `chkPass`(in userid1 varchar(200),in pass1 varchar(200))
+BEGIN
+select * from users where userid=userid1 and pass=pass1;
+END$$
+DELIMITER ;
+
+DELIMITER $$
+CREATE DEFINER=`root`@`localhost` PROCEDURE `checkProductInCart`(in prodId1 integer,in userid1 varchar(200))
+begin
+select * from cart where prodId=prodId1 and userid=userid1;
+end$$
+DELIMITER ;
+
+DELIMITER $$
+CREATE DEFINER=`root`@`localhost` PROCEDURE `changePassword`(in userid1 varchar(200),in pass1 varchar(200))
+BEGIN
+update users set pass=pass1 where userid=userid1;
+END$$
+DELIMITER ;
+
+
+
+drop view getpurchasedprod
+
+
+CREATE VIEW   getpurchasedprod  AS select `p`.`prodDesc` AS `prodDesc`,`p`.`userid` AS `userid`,sum(`o`.`quantity`) AS `purchasedQuan`,`o`.`date` AS `date` from (`products` `p` join `orderedprods` `o` on((`p`.`prodId` = `o`.`productid`))) group by `p`.`userid`,`p`.`prodId`,`o`.`date`;
+
+CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW  `productsview` AS select  `products`.`prodId` AS `prodId`, `products`.`title` AS `title`, `products`.`prodDesc` AS `prodDesc`, `products`.`coverPhoto` AS `coverPhoto`, `products`.`price` AS `price`, `products`.`unit` AS `unit`, `products`.`userid` AS `userid`, `products`.`dt` AS `dt`, `products`.`tm` AS `tm`, `products`.`availQuantity` AS `availQuantity`, `products`.`prodType` AS `prodType`, `products`.`usertype` AS `usertype`, `products`.`username` AS `username`, `products`.`transId` AS `transId`,(case when (( `products`.`unit` = 'Quintal') or ( `products`.`unit` = 'kg') or ( `products`.`unit` = 'Gram')) then 'Solid' else 'Liquid' end) AS `prodType1` from  `products`;
+
+CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW  `purchasedproductsview` AS select `p`.`prodId` AS `prodId`,`p`.`userid` AS `userid`,`p`.`prodName` AS `prodName`,`p`.`pid` AS `pid`,`p`.`transId` AS `transId`,`op`.`price` AS `price`,`op`.`unit` AS `unit` from ( `purchasedproducts` `p` join  `products` `op` on((`p`.`prodId` = `op`.`prodId`)));

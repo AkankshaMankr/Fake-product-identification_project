@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<classpath>
+	<classpathentry kind="con" path="org.eclipse.jdt.launching.JRE_CONTAINER"/>
+	<classpathentry kind="src" path="FakeProductsIdentification/src/main/java"/>
+	<classpathentry kind="src" path="FakeProductsIdentification/src/test/java"/>
+	<classpathentry kind="src" path="olddeign/src/main/java"/>
+	<classpathentry kind="src" path="olddeign/src/test/java"/>
+	<classpathentry kind="src" path="ProductsBCServer1/src/main/java"/>
+	<classpathentry kind="src" path="ProductsBCServer1/src/test/java"/>
+	<classpathentry kind="src" path="ProductsBCServer2/src/main/java"/>
+	<classpathentry kind="src" path="ProductsBCServer2/src/test/java"/>
+	<classpathentry kind="lib" path="FakeProductsIdentification/.mvn/wrapper/maven-wrapper.jar"/>
+	<classpathentry kind="lib" path="FakeProductsIdentification/bin/.mvn/wrapper/maven-wrapper.jar"/>
+	<classpathentry kind="lib" path="olddeign/.mvn/wrapper/maven-wrapper.jar"/>
+	<classpathentry kind="lib" path="olddeign/bin/.mvn/wrapper/maven-wrapper.jar"/>
+	<classpathentry kind="lib" path="ProductsBCServer1/.mvn/wrapper/maven-wrapper.jar"/>
+	<classpathentry kind="lib" path="ProductsBCServer1/bin/.mvn/wrapper/maven-wrapper.jar"/>
+	<classpathentry kind="lib" path="ProductsBCServer2/.mvn/wrapper/maven-wrapper.jar"/>
+	<classpathentry kind="output" path="FakeProductsIdentification/target/classes"/>
+</classpath>
